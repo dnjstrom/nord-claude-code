@@ -1,20 +1,70 @@
-# claude-themes
+# AGENTS.md
 
-Marketplace of Claude Code theme plugins: `plugins/<family>/themes/*.json`
-validated against `schemas/theme.schema.json`.
+This repo is a single Claude Code theme: Nord, mapped onto Claude Code's
+built-in `dark` theme. See the [README](./README.md) for the colour mapping
+and how people install it. It's also Daniel's own theme, pinned by commit
+in `~/dotfiles/configuration.nix`.
+
+## Layout
+
+- `themes/nord.json`: the theme (`name`, `base`, `overrides`).
+- `.claude-plugin/`: the repo is both a plugin marketplace and its only
+  plugin (`"source": "./"`); Claude Code finds the theme in `themes/`.
+  `plugin.json` has no `version` on purpose, so installs follow `main`.
+- `schemas/theme.schema.json`: token names and colour formats, copied from
+  matcra587/claude-themes.
+- `screenshot.png`: shown in the README. `scripts/ansi2html.py` renders it.
+- `flake.nix`: devShell with `check-jsonschema`, `jq` and `python3`.
 
 ## Commands
 
-- List tasks: `mise tasks --local`
-- Validate: `uv run scripts/schema-validation.py --changed <file>` (or `--all`)
-- Test locally: see [CONTRIBUTING.md](CONTRIBUTING.md#test-a-theme-locally).
-- Plan previews: `mise run previews:render --changed --base origin/main --plan`
-- Test preview tooling: `mise run test:previews`
+- Validate: `check-jsonschema --schemafile schemas/theme.schema.json themes/nord.json`
+  (in the devShell, or `uvx check-jsonschema …`). CI runs it on every PR,
+  pinned to 0.38.2; the devShell has whatever nixpkgs ships.
+- Check the manifests: `claude plugin validate .` (local only; CI checks
+  they parse with `jq`). The `ICON_MISSING` warning and the one about the plugin name reading as Anthropic's (it contains "claude") are expected.
+- Try the plugin without installing it: `claude --plugin-dir .`, then
+  `/theme` lists "Nord — from nord-claude-code".
+- Format the flake: `nix fmt -- flake.nix`.
 
-## Key facts
+## Rules for theme changes
 
-- Tokens absent from `overrides` fall through to the `base` preset. Override
-  only what differs — never copy a full preset.
-- Unknown/misspelled tokens are silently ignored at runtime; validation is the
-  only thing that catches them.
-- Prefer `uv run` over bare python, `jq` over `python -m json.tool`.
+- Claude Code silently ignores unknown or misspelt tokens: a typo is an
+  invisible no-op. Validate every change.
+- Tokens absent from `overrides` fall through to the `base` preset. This
+  theme deliberately overrides every token except what `dark-ansi` should
+  supply (inline code colour; see README).
+- Mapping rule: each token takes the Nord colour nearest in hue to its value
+  in Claude's `dark` theme. Keep `claude` (orange) and `permission` (blue) in
+  different hue families, and keep `subtle`, `inactive` and
+  `inactiveShimmer` distinct (three tiers of dim text).
+- Shimmers add 20 to each RGB channel, capped at 255.
+- Diff tokens must be `ansi:` slots, never RGB: with syntax highlighting on
+  (always, with an ANSI base), Claude Code reduces RGB diff backgrounds to
+  the nearest 256-colour grey. `diffAddedDimmed`/`diffRemovedDimmed` colour
+  the line-number gutter, so keep each equal to its line's token. Check a
+  diff change in the `/theme` preview, which shows one.
+- Keep the README's colour-mapping table in step with the JSON.
+- When Claude Code adds tokens, update `schemas/theme.schema.json` (from
+  upstream's newer copy, or by adding the token), then map the new token.
+
+## Retaking the screenshot
+
+Retake it when colours change. In a detached tmux session (its own pane, so
+its hooks can't touch yours), in an empty scratch folder:
+
+1. Copy `themes/nord.json` to `~/.claude/themes/nord-preview.json` (removed
+   again at the end), then
+   `tmux new-session -d -s nordshot -x 110 -y 50 "COLORTERM=truecolor claude --settings '{\"theme\":\"custom:nord-preview\"}'"`
+   and accept the folder-trust prompt. `--settings` applies the theme to
+   this session only, without touching your own settings.
+2. Send a prompt that makes a small edit with the Edit tool (so a diff
+   shows) and replies with inline code, e.g. changing one line of a short
+   Python file.
+3. `tmux capture-pane -t nordshot -e -N -p > capture.ansi`, drop the header
+   lines and repeated blank lines, then
+   `python3 scripts/ansi2html.py capture.ansi <first-line> shot.html`.
+   The script colours the terminal's 16 ANSI slots with the Nord Alacritty
+   palette (nordtheme/alacritty@9949642, `src/nord.yaml`).
+4. Screenshot the `#term` element of `shot.html` at device scale in a
+   headless browser, save it as `screenshot.png`, and look at it.

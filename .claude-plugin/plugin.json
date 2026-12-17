@@ -1,0 +1,9 @@
+{
+  "name": "nord-claude-code",
+  "description": "Nord theme for Claude Code",
+  "author": {
+    "name": "Daniel Ström"
+  },
+  "homepage": "https://github.com/dnjstrom/nord-claude-code",
+  "license": "MIT"
+}
