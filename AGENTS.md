@@ -22,9 +22,9 @@ in `~/dotfiles/configuration.nix`.
   (in the devShell, or `uvx check-jsonschema …`). CI runs it on every PR,
   pinned to 0.38.2; the devShell has whatever nixpkgs ships.
 - Check the manifests: `claude plugin validate .` (local only; CI checks
-  they parse with `jq`). The `ICON_MISSING` warning is expected.
+  they parse with `jq`). The `ICON_MISSING` warning and the one about the plugin name reading as Anthropic's (it contains "claude") are expected.
 - Try the plugin without installing it: `claude --plugin-dir .`, then
-  `/theme` lists "Nord — from nord-theme".
+  `/theme` lists "Nord — from nord-claude-code".
 - Format the flake: `nix fmt -- flake.nix`.
 
 ## Rules for theme changes

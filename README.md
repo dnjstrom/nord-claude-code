@@ -14,17 +14,17 @@ The [Nord](https://www.nordtheme.com) palette as a [Claude Code](https://code.cl
 Inside Claude Code:
 
 ```text
-/plugin install nord-theme --marketplace dnjstrom/nord-claude-code
+/plugin install nord-claude-code --marketplace dnjstrom/nord-claude-code
 ```
 
 On Claude Code older than 2.1.275, add the marketplace first:
 
 ```text
 /plugin marketplace add dnjstrom/nord-claude-code
-/plugin install nord-theme@nord-claude-code
+/plugin install nord-claude-code@nord-claude-code
 ```
 
-Then open `/theme` and pick **Nord** (listed as "from nord-theme"). If it isn't listed, run `/reload-plugins` and open `/theme` again. Plugin updates follow this repository's `main` branch.
+Then open `/theme` and pick **Nord** (listed as "from nord-claude-code"). If it isn't listed, run `/reload-plugins` and open `/theme` again. Plugin updates follow this repository's `main` branch.
 
 ### As a file
 
