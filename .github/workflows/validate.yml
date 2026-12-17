@@ -11,7 +11,7 @@ jobs:
     name: theme and manifests
     runs-on: ubuntu-latest
     steps:
-      # Actions are pinned to commits, not tags, as in the machines repo.
+      # Pinned to a commit, not a tag.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Claude Code silently ignores unknown or misspelt tokens, so the

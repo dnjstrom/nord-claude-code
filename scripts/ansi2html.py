@@ -27,15 +27,18 @@ def xterm256(n):
 
 
 def render(text):
-    out, state = [], {"fg": None, "bg": None, "bold": False, "dim": False, "italic": False, "ul": False}
+    out, state = [], {"fg": None, "bg": None, "bold": False, "dim": False, "italic": False, "ul": False, "rev": False}
     for part in re.split(r"(\x1b\[[0-9;:]*m)", text):
         m = re.fullmatch(r"\x1b\[([0-9;:]*)m", part)
         if not m:
             if not part:
                 continue
-            style = [f"color:{state['fg'] or FG}"]
-            if state["bg"]:
-                style.append(f"background:{state['bg']}")
+            fg, bg = state["fg"] or FG, state["bg"]
+            if state["rev"]:
+                fg, bg = bg or BG, fg
+            style = [f"color:{fg}"]
+            if bg:
+                style.append(f"background:{bg}")
             if state["bold"]:
                 style.append("font-weight:bold")
             if state["dim"]:
@@ -60,6 +63,10 @@ def render(text):
                 state["italic"] = True
             elif c == 4:
                 state["ul"] = True
+            elif c == 7:
+                state["rev"] = True
+            elif c == 27:
+                state["rev"] = False
             elif c == 22:
                 state["bold"] = state["dim"] = False
             elif c == 23:
@@ -91,10 +98,13 @@ def render(text):
 
 
 capture, first, dest = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-lines = open(capture).read().split("\n")[first:]
+# Drop OSC sequences (hyperlinks, titles); only their visible text belongs in the image.
+raw = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", open(capture).read())
+lines = raw.split("\n")[first:]
 while lines and not re.sub(r"\x1b\[[0-9;:]*m", "", lines[-1]).strip():
     lines.pop()
-body = "\n".join(render(line + "\x1b[0m") for line in lines)
+# One pass, so colours set on one line carry over to the next, as in the terminal.
+body = render("\n".join(lines) + "\x1b[0m")
 open(dest, "w").write(
     f"""<!doctype html><meta charset="utf-8"><style>
 body{{margin:0;background:{BG}}}

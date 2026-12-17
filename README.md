@@ -5,7 +5,7 @@ The [Nord](https://www.nordtheme.com) palette as a [Claude Code](https://code.cl
 ![Claude Code with the Nord theme](screenshot.png)
 
 > [!NOTE]
-> Code blocks and inline code take their colours from your terminal, not from the theme: the theme is based on Claude Code's `dark-ansi` preset, and themes can't override syntax colours. They look like the screenshot in a terminal that uses a [Nord colour scheme](https://www.nordtheme.com/ports), such as [Nord for Alacritty](https://github.com/nordtheme/alacritty/blob/9949642f3903e8fcb62bfc03f09410e3d78440c2/src/nord.yaml).
+> Code blocks, inline code and diff backgrounds take their colours from your terminal, not from the theme: the theme is based on Claude Code's `dark-ansi` preset, and themes can't override syntax colours. They look like the screenshot in a terminal that uses a [Nord colour scheme](https://www.nordtheme.com/ports), such as [Nord for Alacritty](https://github.com/nordtheme/alacritty/blob/9949642f3903e8fcb62bfc03f09410e3d78440c2/src/nord.yaml).
 
 ## Install
 
@@ -28,15 +28,17 @@ Then open `/theme` and pick **Nord** (listed as "from nord"). If it isn't listed
 
 ### As a file
 
-Copy [`themes/nord.json`](themes/nord.json) into `~/.claude/themes/` and pick **Nord** in `/theme`, or set it in `~/.claude/settings.json`:
-
-```json
-{ "theme": "custom:nord" }
-```
+Copy [`themes/nord.json`](themes/nord.json) into `~/.claude/themes/`:
 
 ```bash
 mkdir -p ~/.claude/themes
 curl -fsSLo ~/.claude/themes/nord.json https://raw.githubusercontent.com/dnjstrom/nord-claude-code/main/themes/nord.json
+```
+
+Then pick **Nord** in `/theme`, or set it in `~/.claude/settings.json`:
+
+```json
+{ "theme": "custom:nord" }
 ```
 
 With home-manager, pin a commit:
@@ -56,9 +58,9 @@ home.file.".claude/themes/nord.json".source = "${
 
 | Role | Claude `dark` | Nord colour |
 | --- | --- | --- |
-| Main text and background | white, black | `nord6` `#eceff4`, `nord0` `#2e3440` |
+| Main text and inverse text | white, black | `nord6` `#eceff4`, `nord0` `#2e3440` |
 | Prompts | grey | `nord2` `#434c5e`, `nord3` `#4c566a` on hover |
-| Message action, sidebar and memory surfaces | dark grey | `nord1` `#3b4252` |
+| Message action, shell message, sidebar and memory surfaces | dark grey | `nord1` `#3b4252` |
 | Selection and empty rate limit | dark blue, dark grey | `nord3` `#4c566a` |
 | Inactive text and its shimmer | mid grey | `#7b88a1`, `#8f9cb5` (lighter `nord3` shades) |
 | Subtle text, prompt border | dark grey | `nord3` `#4c566a` (border shimmer `#616e88`) |
@@ -69,10 +71,13 @@ home.file.".claude/themes/nord.json".source = "${
 | Background tasks, cyan subagents | cyan | `nord8` `#88c0d0` |
 | Accept edits, skills, ultra effort, merged | violet | `nord15` `#b48ead` |
 | Shell mode border, pink subagents | pink | `nord15` `#b48ead` (Nord has no pink) |
-| Success, warning and error | green, amber, red | `nord14` `#a3be8c`, `nord13` `#ebcb8b`, `nord11` `#bf616a` |
+| Success, warning (and Chrome yellow) and error | green, amber, red | `nord14` `#a3be8c`, `nord13` `#ebcb8b`, `nord11` `#bf616a` |
 | Blue subagents, professional blue and rainbow blue | blue | `nord9` `#81a1c1` |
+| Diff backgrounds: added lines, removed lines | green, red tints | terminal `black` and `brightBlack`: `nord1` `#3b4252`, `nord3` `#4c566a` |
 
-Every accent shimmer adds 20 to each RGB channel, capped at 255. Diff backgrounds blend `nord14` or `nord11` over `nord0`: 20% accent for lines, 10% for dimmed context and 15% for words, rounding each channel to the nearest integer.
+Every accent shimmer adds 20 to each RGB channel, capped at 255.
+
+Diffs use terminal colour slots instead of RGB values because, while syntax highlighting is on, Claude Code reduces RGB diff backgrounds to the 256-colour palette, which has no Nord blue-greys: Nord-tinted reds and greens come out as neutral grey. Terminal slots pass through unchanged. Added lines sit on `nord1` with changed words on `nord3`; removed lines sit on `nord3` with changed words on `nord1`. The line-number gutter (the "dimmed" tokens) matches its line.
 
 The theme is based on `dark-ansi` rather than `dark` because Claude Code colours inline code in replies from the base preset, not from the overrides; `dark-ansi` makes it bright blue, which is `nord9` in a Nord terminal. Every other token is overridden.
 

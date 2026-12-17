@@ -24,6 +24,7 @@
             packages = [
               pkgs.check-jsonschema
               pkgs.jq
+              pkgs.python3
             ];
           };
         }

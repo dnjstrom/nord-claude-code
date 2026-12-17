@@ -14,12 +14,13 @@ in `~/dotfiles/configuration.nix`.
 - `schemas/theme.schema.json`: token names and colour formats, copied from
   matcra587/claude-themes.
 - `screenshot.png`: shown in the README. `scripts/ansi2html.py` renders it.
-- `flake.nix`: devShell with `check-jsonschema` and `jq`.
+- `flake.nix`: devShell with `check-jsonschema`, `jq` and `python3`.
 
 ## Commands
 
 - Validate: `check-jsonschema --schemafile schemas/theme.schema.json themes/nord.json`
-  (in the devShell, or `uvx check-jsonschema …`). CI runs it on every PR.
+  (in the devShell, or `uvx check-jsonschema …`). CI runs it on every PR,
+  pinned to 0.38.2; the devShell has whatever nixpkgs ships.
 - Check the manifests: `claude plugin validate .` (local only; CI checks
   they parse with `jq`). The `ICON_MISSING` warning is expected.
 - Try the plugin without installing it: `claude --plugin-dir .`, then
@@ -37,9 +38,12 @@ in `~/dotfiles/configuration.nix`.
   in Claude's `dark` theme. Keep `claude` (orange) and `permission` (blue) in
   different hue families, and keep `subtle`, `inactive` and
   `inactiveShimmer` distinct (three tiers of dim text).
-- Shimmers add 20 to each RGB channel, capped at 255. Diff backgrounds blend
-  `nord14` (added) or `nord11` (removed) over `nord0`: 20% for lines, 10% for
-  dimmed, 15% for words, each channel rounded.
+- Shimmers add 20 to each RGB channel, capped at 255.
+- Diff tokens must be `ansi:` slots, never RGB: with syntax highlighting on
+  (always, with an ANSI base), Claude Code reduces RGB diff backgrounds to
+  the nearest 256-colour grey. `diffAddedDimmed`/`diffRemovedDimmed` colour
+  the line-number gutter, so keep each equal to its line's token. Check a
+  diff change in the `/theme` preview, which shows one.
 - Keep the README's colour-mapping table in step with the JSON.
 - When Claude Code adds tokens, update `schemas/theme.schema.json` (from
   upstream's newer copy, or by adding the token), then map the new token.
@@ -49,10 +53,14 @@ in `~/dotfiles/configuration.nix`.
 Retake it when colours change. In a detached tmux session (its own pane, so
 its hooks can't touch yours), in an empty scratch folder:
 
-1. `tmux new-session -d -s nordshot -x 110 -y 45 "COLORTERM=truecolor claude --plugin-dir <repo>"`,
-   accept the folder-trust prompt, and select the Nord theme in `/theme`.
-2. Send a prompt that gets a reply with a code block, inline code, bold
-   text and a list, without tools.
+1. Copy `themes/nord.json` to `~/.claude/themes/nord-preview.json` (removed
+   again at the end), then
+   `tmux new-session -d -s nordshot -x 110 -y 50 "COLORTERM=truecolor claude --settings '{\"theme\":\"custom:nord-preview\"}'"`
+   and accept the folder-trust prompt. `--settings` applies the theme to
+   this session only, without touching your own settings.
+2. Send a prompt that makes a small edit with the Edit tool (so a diff
+   shows) and replies with inline code, e.g. changing one line of a short
+   Python file.
 3. `tmux capture-pane -t nordshot -e -N -p > capture.ansi`, drop the header
    lines and repeated blank lines, then
    `python3 scripts/ansi2html.py capture.ansi <first-line> shot.html`.
