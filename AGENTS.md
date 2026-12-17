@@ -39,11 +39,14 @@ in `~/dotfiles/configuration.nix`.
   different hue families, and keep `subtle`, `inactive` and
   `inactiveShimmer` distinct (three tiers of dim text).
 - Shimmers add 20 to each RGB channel, capped at 255.
-- Diff tokens must be `ansi:` slots, never RGB: with syntax highlighting on
-  (always, with an ANSI base), Claude Code reduces RGB diff backgrounds to
-  the nearest 256-colour grey. `diffAddedDimmed`/`diffRemovedDimmed` colour
-  the line-number gutter, so keep each equal to its line's token. Check a
-  diff change in the `/theme` preview, which shows one.
+- Diff tokens must be numbered 256-colour slots (`ansi256(n)`), never RGB:
+  with syntax highlighting on (always, with an ANSI base), Claude Code
+  reduces RGB diff backgrounds to the nearest 256-colour grey. Lines use
+  22/52 and changed words 28/88, which terminals can repaint with Nord tints
+  (README, "Readable diffs"). Don't use `ansi:blackBright` (`nord3`) behind
+  code: comments are drawn in it. `diffAddedDimmed`/`diffRemovedDimmed`
+  colour the line-number gutter, so keep each equal to its line's token.
+  Check a diff change in the `/theme` preview, which shows one.
 - Keep the README's colour-mapping table in step with the JSON.
 - When Claude Code adds tokens, update `schemas/theme.schema.json` (from
   upstream's newer copy, or by adding the token), then map the new token.
@@ -64,7 +67,8 @@ its hooks can't touch yours), in an empty scratch folder:
 3. `tmux capture-pane -t nordshot -e -N -p > capture.ansi`, drop the header
    lines and repeated blank lines, then
    `python3 scripts/ansi2html.py capture.ansi <first-line> shot.html`.
-   The script colours the terminal's 16 ANSI slots with the Nord Alacritty
-   palette (nordtheme/alacritty@9949642, `src/nord.yaml`).
+   The script colours the terminal with the Nord Alacritty palette
+   (nordtheme/alacritty@9949642, `src/nord.yaml`) plus the README's
+   "Readable diffs" tweaks, so it shows the recommended setup.
 4. Screenshot the `#term` element of `shot.html` at device scale in a
    headless browser, save it as `screenshot.png`, and look at it.
