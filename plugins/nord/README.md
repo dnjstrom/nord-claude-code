@@ -51,7 +51,8 @@ The regular theme takes its base colours from the official sixteen-colour Nord p
 | Selection and empty rate limit | `nord2` `#434c5e` |
 | Inactive text, its shimmer and subtle text | Brighter `nord3` shades: `#616e88`, `#6d7a96`, `#7b88a1` |
 | Claude, Clawd, fast mode and assistant label | `nord12` `#d08770` |
-| Permission, prompt, user label, memory indicator, IDE and rate-limit fill | `nord8` `#88c0d0` |
+| Permission, user label, memory indicator, IDE and rate-limit fill | `nord8` `#88c0d0` |
+| Prompt border and its shimmer | `nord3` `#4c566a`, `#616e88` |
 | Plan mode and suggestions | `nord7` `#8fbcbb` |
 | Accept edits, skills, ultra effort, merged and purple | `nord15` `#b48ead` |
 | Success, warning and error | `nord14` `#a3be8c`, `nord13` `#ebcb8b`, `nord11` `#bf616a` |
@@ -68,6 +69,7 @@ Every RGB accent shimmer adds 20 to each channel, capped at 255. Diff background
 
 * The regular theme is based on `dark-ansi` instead of `dark`. Claude Code colours inline code in replies from the base preset rather than the overrides, so this makes it Nord blue (bright blue in the Nord terminal palette) instead of the dark preset's lavender. Every other token is overridden, so nothing else changes.
 * Prompts sit on `nord2` instead of `nord1` (and `nord3` on hover), so they stand out from Claude's replies.
+* The prompt border is `nord3` grey instead of `nord8` cyan, so the input box reads as a frame rather than an accent.
 
 ## ANSI terminal palette
 
