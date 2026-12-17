@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  theme:
+    name: theme and manifests
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to commits, not tags, as in the machines repo.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Claude Code silently ignores unknown or misspelt tokens, so the
+      # schema is the only thing that catches them.
+      - name: Validate theme against the schema
+        run: pipx run check-jsonschema==0.38.2 --schemafile schemas/theme.schema.json themes/*.json
+
+      - name: Check manifests are valid JSON
+        run: jq empty .claude-plugin/*.json
