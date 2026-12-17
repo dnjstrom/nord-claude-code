@@ -1,108 +1,17 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
-  "name": "claude-themes",
-  "description": "A marketplace of UI themes for Claude — install only the families you want.",
+  "name": "nord-claude-code",
+  "description": "The Nord theme for Claude Code.",
   "owner": {
-    "name": "matcra587"
+    "name": "Daniel Ström"
   },
   "plugins": [
     {
-      "name": "base16",
-      "description": "Base16 Ocean, Eighties and Cupcake themes for Claude (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/base16",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/base16"
-    },
-    {
-      "name": "catppuccin",
-      "description": "Catppuccin themes for Claude: Latte, Frappé, Macchiato, and Mocha (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/catppuccin",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/catppuccin"
-    },
-    {
-      "name": "catppuccin-accents",
-      "description": "Catppuccin themes for Claude with alternative accent colours — all four flavours × 13 accents",
-      "category": "themes",
-      "source": "./plugins/catppuccin-accents",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/catppuccin-accents"
-    },
-    {
-      "name": "dracula",
-      "description": "Dracula theme for Claude (with ANSI variant)",
-      "category": "themes",
-      "source": "./plugins/dracula",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/dracula"
-    },
-    {
-      "name": "everforest",
-      "description": "Everforest Dark and Light themes for Claude (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/everforest",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/everforest"
-    },
-    {
-      "name": "github",
-      "description": "GitHub Dark Default, Light Default and Dark Dimmed themes for Claude (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/github",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/github"
-    },
-    {
-      "name": "gruvbox",
-      "description": "Gruvbox Dark and Light themes for Claude (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/gruvbox",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/gruvbox"
-    },
-    {
-      "name": "monokai",
-      "description": "Classic Monokai theme for Claude (with ANSI variant)",
-      "category": "themes",
-      "source": "./plugins/monokai",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/monokai"
-    },
-    {
-      "name": "monokai-pro",
-      "description": "Monokai Pro theme for Claude (with ANSI variant)",
-      "category": "themes",
-      "source": "./plugins/monokai-pro",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/monokai-pro"
-    },
-    {
       "name": "nord",
-      "description": "Nord theme for Claude (with ANSI variant)",
+      "description": "Nord theme for Claude Code",
       "category": "themes",
-      "source": "./plugins/nord",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/nord"
-    },
-    {
-      "name": "one-dark",
-      "description": "One Dark and OneHalf themes for Claude — One Dark, OneHalf Dark, OneHalf Light (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/one-dark",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/one-dark"
-    },
-    {
-      "name": "rose-pine",
-      "description": "Rosé Pine themes for Claude — Main, Moon, and Dawn (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/rose-pine",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/rose-pine"
-    },
-    {
-      "name": "solarized",
-      "description": "Solarized Dark and Light themes for Claude (with ANSI variants)",
-      "category": "themes",
-      "source": "./plugins/solarized",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/solarized"
-    },
-    {
-      "name": "tokyo-night",
-      "description": "Tokyo Night theme for Claude (with ANSI variant)",
-      "category": "themes",
-      "source": "./plugins/tokyo-night",
-      "homepage": "https://github.com/matcra587/claude-themes/tree/main/plugins/tokyo-night"
+      "source": "./",
+      "homepage": "https://github.com/dnjstrom/nord-claude-code"
     }
   ]
 }
