@@ -1,82 +1,100 @@
-# Claude Themes
+# Nord for Claude Code
 
-A marketplace of UI themes for Claude Code, built from established palettes rather than ad hoc color picks. Each theme family is a separate plugin — install only the ones you want.
+The [Nord](https://www.nordtheme.com) palette as a [Claude Code](https://code.claude.com) theme. Every colour of Claude Code's built-in `dark` theme is mapped to the Nord colour nearest in hue, so each element keeps the colour family it has in Claude's own theme: blue stays blue, purple stays purple, grey stays grey.
 
-## Installation
-
-Run these commands inside Claude Code.
-
-1. **Add the marketplace.** You only need to do this once.
-
-   ```text
-   /plugin marketplace add matcra587/claude-themes
-   ```
-
-2. **Install a theme family.** For example, to install Dracula:
-
-   ```text
-   /plugin install dracula@claude-themes
-   ```
-
-   Choose **Install for you** to use the themes across your projects.
-
-   Replace `dracula` with any family listed below. To browse available families, run `/plugin` and search the Discover tab.
-
-3. **Choose a theme.**
-
-   ```text
-   /theme
-   ```
-
-   Select a variant from the family you installed. If it does not appear, run `/reload-plugins`, then open `/theme` again.
-
-## Plugins
-
-| Plugin                                           | Themes                                         |
-| ------------------------------------------------ | ---------------------------------------------- |
-| [`base16`](./plugins/base16)                       | Ocean, Eighties, Cupcake (+ ANSI each)          |
-| [`catppuccin`](./plugins/catppuccin)             | Latte, Frappé, Macchiato, Mocha (+ ANSI each) |
-| [`catppuccin-accents`](./plugins/catppuccin-accents) | Latte, Frappé, Macchiato, Mocha each with 13 alternative accents (lavender, rosewater, …) |
-| [`dracula`](./plugins/dracula)                   | Dracula (+ ANSI)                               |
-| [`everforest`](./plugins/everforest)             | Everforest Dark, Everforest Light (+ ANSI each)|
-| [`github`](./plugins/github)                   | Dark Default, Light Default, Dark Dimmed (+ ANSI each) |
-| [`gruvbox`](./plugins/gruvbox)                   | Gruvbox Dark, Gruvbox Light (+ ANSI each)      |
-| [`monokai`](./plugins/monokai)                   | Classic Monokai (+ ANSI)                       |
-| [`monokai-pro`](./plugins/monokai-pro)           | Monokai Pro (+ ANSI)                           |
-| [`nord`](./plugins/nord)                         | Nord (+ ANSI)                                  |
-| [`one-dark`](./plugins/one-dark)                 | One Dark, OneHalf Dark, OneHalf Light (+ ANSI) |
-| [`rose-pine`](./plugins/rose-pine)               | Rosé Pine, Moon, Dawn (+ ANSI each)            |
-| [`solarized`](./plugins/solarized)               | Solarized Dark, Solarized Light (+ ANSI each) |
-| [`tokyo-night`](./plugins/tokyo-night)           | Tokyo Night (+ ANSI)                           |
-
-Each plugin's README lists its specific themes and their `base` values.
-
-## ANSI variants
-
-Every family ships each theme in two forms: a regular variant built from the palette's RGB values, and an **(ANSI)** variant whose colors are ANSI slot names that resolve through your terminal's palette at render time. An ANSI variant assumes your terminal runs that family's terminal port — pick it when the two match, and the whole UI draws from the palette your terminal already defines.
-
-The `base` value also decides code-block syntax highlighting, which custom themes **cannot override**. Claude Code picks one of three syntax palettes:
-
-- `base` contains `"ansi"` → syntax highlighting uses the terminal's ANSI palette
-- otherwise `base` contains `"dark"` → a hardcoded Monokai-style palette
-- otherwise → a hardcoded GitHub-light palette
-
-So regular variants (`base: "dark"`/`"light"`) always render Monokai-style or GitHub-light code blocks, whatever the family — whilst **(ANSI)** variants (`base: "dark-ansi"`/`"light-ansi"`) unify UI chrome and code-block syntax under the one palette your terminal supplies.
-
-### When to use which
-
-- **Regular variants** — themed UI with Claude Code's default code-block colors; works in any terminal.
-- **(ANSI) variants** — your terminal already runs the family's port (e.g. terminal on Catppuccin Mocha + Claude Code on Catppuccin Mocha (ANSI)); everything renders from one palette.
-
-Each family's ANSI mapping is derived from its terminal port. Flavours that share one port mapping (catppuccin's dark flavours, for example) end up with identical ANSI file content — the mapping decides that, not a shared template.
-
-## Theme schema
-
-Each theme is a JSON file in its plugin's `themes/` directory, validated against [`schemas/theme.schema.json`](./schemas/theme.schema.json).
+![Claude Code with the Nord theme](screenshot.png)
 
 > [!NOTE]
-> Some themes intentionally use sparse overrides. A slot with no clean match in the source palette is left to Claude's fallback rather than guessed.
+> Code blocks and inline code take their colours from your terminal, not from the theme: the theme is based on Claude Code's `dark-ansi` preset, and themes can't override syntax colours. They look like the screenshot in a terminal that uses a [Nord colour scheme](https://www.nordtheme.com/ports), such as [Nord for Alacritty](https://github.com/nordtheme/alacritty/blob/9949642f3903e8fcb62bfc03f09410e3d78440c2/src/nord.yaml).
 
-## Contributing
+## Install
 
-New families, ANSI variants, and semantic-mapping fixes are welcome — light themes especially. See [the contributing guide](CONTRIBUTING.md) for palette sourcing, token mapping, the audit checklist, and local validation.
+### As a plugin
+
+Inside Claude Code:
+
+```text
+/plugin install nord --marketplace dnjstrom/nord-claude-code
+```
+
+On Claude Code older than 2.1.275, add the marketplace first:
+
+```text
+/plugin marketplace add dnjstrom/nord-claude-code
+/plugin install nord@nord-claude-code
+```
+
+Then open `/theme` and pick **Nord** (listed as "from nord"). If it isn't listed, run `/reload-plugins` and open `/theme` again. Plugin updates follow this repository's `main` branch.
+
+### As a file
+
+Copy [`themes/nord.json`](themes/nord.json) into `~/.claude/themes/` and pick **Nord** in `/theme`, or set it in `~/.claude/settings.json`:
+
+```json
+{ "theme": "custom:nord" }
+```
+
+```bash
+mkdir -p ~/.claude/themes
+curl -fsSLo ~/.claude/themes/nord.json https://raw.githubusercontent.com/dnjstrom/nord-claude-code/main/themes/nord.json
+```
+
+With home-manager, pin a commit:
+
+```nix
+home.file.".claude/themes/nord.json".source = "${
+  pkgs.fetchFromGitHub {
+    owner = "dnjstrom";
+    repo = "nord-claude-code";
+    rev = "<commit>";
+    hash = "<hash>"; # nix flake prefetch github:dnjstrom/nord-claude-code/<commit>
+  }
+}/themes/nord.json";
+```
+
+## Colour mapping
+
+| Role | Claude `dark` | Nord colour |
+| --- | --- | --- |
+| Main text and background | white, black | `nord6` `#eceff4`, `nord0` `#2e3440` |
+| Prompts | grey | `nord2` `#434c5e`, `nord3` `#4c566a` on hover |
+| Message action, sidebar and memory surfaces | dark grey | `nord1` `#3b4252` |
+| Selection and empty rate limit | dark blue, dark grey | `nord3` `#4c566a` |
+| Inactive text and its shimmer | mid grey | `#7b88a1`, `#8f9cb5` (lighter `nord3` shades) |
+| Subtle text, prompt border | dark grey | `nord3` `#4c566a` (border shimmer `#616e88`) |
+| Claude, Clawd, fast mode and assistant label | orange | `nord12` `#d08770` |
+| Permission, spinner, suggestions, memory indicator, rate-limit fill, user label | periwinkle blue | `nord9` `#81a1c1` |
+| IDE, rainbow indigo | medium blue, indigo | `nord10` `#5e81ac` |
+| Plan mode | teal | `nord7` `#8fbcbb` |
+| Background tasks, cyan subagents | cyan | `nord8` `#88c0d0` |
+| Accept edits, skills, ultra effort, merged | violet | `nord15` `#b48ead` |
+| Shell mode border, pink subagents | pink | `nord15` `#b48ead` (Nord has no pink) |
+| Success, warning and error | green, amber, red | `nord14` `#a3be8c`, `nord13` `#ebcb8b`, `nord11` `#bf616a` |
+| Blue subagents, professional blue and rainbow blue | blue | `nord9` `#81a1c1` |
+
+Every accent shimmer adds 20 to each RGB channel, capped at 255. Diff backgrounds blend `nord14` or `nord11` over `nord0`: 20% accent for lines, 10% for dimmed context and 15% for words, rounding each channel to the nearest integer.
+
+The theme is based on `dark-ansi` rather than `dark` because Claude Code colours inline code in replies from the base preset, not from the overrides; `dark-ansi` makes it bright blue, which is `nord9` in a Nord terminal. Every other token is overridden.
+
+## Changing the theme
+
+Link your working copy into Claude Code's themes folder, then pick it in `/theme`; edits show up live:
+
+```bash
+mkdir -p ~/.claude/themes
+ln -sf "$PWD/themes/nord.json" ~/.claude/themes/nord.json
+```
+
+Claude Code silently ignores unknown or misspelt tokens, so validate every change against the schema:
+
+```bash
+uvx check-jsonschema --schemafile schemas/theme.schema.json themes/nord.json
+```
+
+With Nix, `nix develop` (or direnv) provides `check-jsonschema`. CI runs the same check on every pull request.
+
+## Credits and licence
+
+Forked from [matcra587/claude-themes](https://github.com/matcra587/claude-themes) by Matt Craven, which ports many palettes to Claude Code; this repository keeps only Nord and remaps it to follow Claude's `dark` theme. The theme JSON schema in [`schemas/`](schemas/theme.schema.json) is Matt Craven's, copied from that repository.
+
+The [Nord palette](https://github.com/nordtheme/nord/blob/1cef71605416a222e57225b544540ce0fcec18d4/src/nord.scss) is by Sven Greb and licensed under MIT; its notice is in [`LICENSES/nord.txt`](LICENSES/nord.txt). The theme is licensed under [MIT](LICENSE).
