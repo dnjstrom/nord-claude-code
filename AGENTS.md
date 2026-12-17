@@ -24,7 +24,7 @@ in `~/dotfiles/configuration.nix`.
 - Check the manifests: `claude plugin validate .` (local only; CI checks
   they parse with `jq`). The `ICON_MISSING` warning is expected.
 - Try the plugin without installing it: `claude --plugin-dir .`, then
-  `/theme` lists "Nord — from nord".
+  `/theme` lists "Nord — from nord-theme".
 - Format the flake: `nix fmt -- flake.nix`.
 
 ## Rules for theme changes

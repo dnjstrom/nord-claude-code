@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "nord",
+      "name": "nord-theme",
       "description": "Nord theme for Claude Code",
       "category": "themes",
       "source": "./",
