@@ -32,7 +32,7 @@ Run these commands inside Claude Code.
 
 | Theme       | Base        | Source                                |
 | ----------- | ----------- | ------------------------------------- |
-| Nord        | `dark`      | Official Nord palette (nord0..nord15) |
+| Nord        | `dark-ansi` | Official Nord palette (nord0..nord15) |
 | Nord (ANSI) | `dark-ansi` | Official Nord palette (nord0..nord15) |
 
 ## Variants
@@ -46,8 +46,9 @@ The regular theme takes its base colours from the official sixteen-colour Nord p
 | Role | Nord colour |
 | --- | --- |
 | Main text and background | `nord4` `#d8dee9` and `nord0` `#2e3440` |
-| Message, sidebar and memory surfaces | `nord1` `#3b4252` |
-| Hover, selection and empty rate limit | `nord2` `#434c5e` |
+| Prompts | `nord2` `#434c5e`, `nord3` `#4c566a` on hover |
+| Message action, sidebar and memory surfaces | `nord1` `#3b4252` |
+| Selection and empty rate limit | `nord2` `#434c5e` |
 | Inactive text, its shimmer and subtle text | Brighter `nord3` shades: `#616e88`, `#6d7a96`, `#7b88a1` |
 | Claude, Clawd, fast mode and assistant label | `nord12` `#d08770` |
 | Permission, prompt, user label, memory indicator, IDE and rate-limit fill | `nord8` `#88c0d0` |
@@ -62,6 +63,11 @@ Nord has no separate pink or indigo: pink aliases its purple `nord15`, and indig
 The original Polar Night greys made dim labels hard to read. Inactive text, its shimmer and subtle text now use the 10%, 15% and 20% lighter `nord3` shades from [Nord Vim](https://github.com/nordtheme/vim/blob/f13f5dfbb784deddbc1d8195f34dfd9ec73e2295/colors/nord.vim). Nord Vim uses the 10% shade for comments; choosing these three shades for Claude's text hierarchy is a local adaptation. They stay distinct, and the background surfaces keep their original colours.
 
 Every RGB accent shimmer adds 20 to each channel, capped at 255. Diff backgrounds blend `nord14` or `nord11` over `nord0`: 20% accent for lines, 10% for dimmed context and 15% for words, rounding each channel to the nearest integer. These blends and accent shimmers are local changes for Claude Code.
+
+## Changes in this fork
+
+* The regular theme is based on `dark-ansi` instead of `dark`. Claude Code colours inline code in replies from the base preset rather than the overrides, so this makes it Nord blue (bright blue in the Nord terminal palette) instead of the dark preset's lavender. Every other token is overridden, so nothing else changes.
+* Prompts sit on `nord2` instead of `nord1` (and `nord3` on hover), so they stand out from Claude's replies.
 
 ## ANSI terminal palette
 
