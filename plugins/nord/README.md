@@ -32,7 +32,7 @@ Run these commands inside Claude Code.
 
 | Theme       | Base        | Source                                |
 | ----------- | ----------- | ------------------------------------- |
-| Nord        | `dark-ansi` | Official Nord palette (nord0..nord15) |
+| Nord        | `dark-ansi` | Claude's `dark` theme in Nord shades  |
 | Nord (ANSI) | `dark-ansi` | Official Nord palette (nord0..nord15) |
 
 ## Variants
@@ -41,36 +41,29 @@ Choose the regular theme for fixed colours. Choose **(ANSI)** when your terminal
 
 ## Colour mapping
 
-The regular theme takes its base colours from the official sixteen-colour Nord palette. Nord documents `nord11` for errors and deletions, `nord13` for warnings, and `nord14` for success and additions. Orange keeps Claude distinct from the cool blue permissions and teal plan mode. Purple identifies accept edits and related actions:
+This fork maps every colour of Claude Code's built-in `dark` theme to the Nord colour nearest in hue, so each element keeps the colour family it has in Claude's own theme: blue stays blue, purple stays purple, grey stays grey.
 
-| Role | Nord colour |
-| --- | --- |
-| Main text and background | `nord4` `#d8dee9` and `nord0` `#2e3440` |
-| Prompts | `nord2` `#434c5e`, `nord3` `#4c566a` on hover |
-| Message action, sidebar and memory surfaces | `nord1` `#3b4252` |
-| Selection and empty rate limit | `nord2` `#434c5e` |
-| Inactive text, its shimmer and subtle text | Brighter `nord3` shades: `#616e88`, `#6d7a96`, `#7b88a1` |
-| Claude, Clawd, fast mode and assistant label | `nord12` `#d08770` |
-| Permission, user label, memory indicator, IDE, rate-limit fill and suggestions | `nord8` `#88c0d0` |
-| Prompt border and its shimmer | `nord3` `#4c566a`, `#616e88` |
-| Plan mode | `nord7` `#8fbcbb` |
-| Accept edits, skills, ultra effort, merged and purple | `nord15` `#b48ead` |
-| Success, warning and error | `nord14` `#a3be8c`, `nord13` `#ebcb8b`, `nord11` `#bf616a` |
-| Blue subagents, professional blue and rainbow blue | `nord9` `#81a1c1` |
-| Rainbow indigo | `nord10` `#5e81ac` |
+| Role | Claude `dark` | Nord colour |
+| --- | --- | --- |
+| Main text and background | white, black | `nord6` `#eceff4`, `nord0` `#2e3440` |
+| Prompts | grey | `nord2` `#434c5e`, `nord3` `#4c566a` on hover |
+| Message action, sidebar and memory surfaces | dark grey | `nord1` `#3b4252` |
+| Selection and empty rate limit | dark blue, dark grey | `nord3` `#4c566a` |
+| Inactive text and its shimmer | mid grey | `#7b88a1`, `#8f9cb5` (lighter `nord3` shades) |
+| Subtle text, prompt border | dark grey | `nord3` `#4c566a` (border shimmer `#616e88`) |
+| Claude, Clawd, fast mode and assistant label | orange | `nord12` `#d08770` |
+| Permission, spinner, suggestions, memory indicator, rate-limit fill, user label | periwinkle blue | `nord9` `#81a1c1` |
+| IDE, rainbow indigo | medium blue, indigo | `nord10` `#5e81ac` |
+| Plan mode | teal | `nord7` `#8fbcbb` |
+| Background tasks, cyan subagents | cyan | `nord8` `#88c0d0` |
+| Accept edits, skills, ultra effort, merged | violet | `nord15` `#b48ead` |
+| Shell mode border, pink subagents | pink | `nord15` `#b48ead` (Nord has no pink) |
+| Success, warning and error | green, amber, red | `nord14` `#a3be8c`, `nord13` `#ebcb8b`, `nord11` `#bf616a` |
+| Blue subagents, professional blue and rainbow blue | blue | `nord9` `#81a1c1` |
 
-Nord has no separate pink or indigo: pink aliases its purple `nord15`, and indigo uses the darker Frost blue `nord10`. Cyan uses `nord8`. Reusing those colours keeps the theme within Nord’s palette.
+Every RGB accent shimmer adds 20 to each channel, capped at 255. Diff backgrounds blend `nord14` or `nord11` over `nord0`: 20% accent for lines, 10% for dimmed context and 15% for words, rounding each channel to the nearest integer.
 
-The original Polar Night greys made dim labels hard to read. Inactive text, its shimmer and subtle text now use the 10%, 15% and 20% lighter `nord3` shades from [Nord Vim](https://github.com/nordtheme/vim/blob/f13f5dfbb784deddbc1d8195f34dfd9ec73e2295/colors/nord.vim). Nord Vim uses the 10% shade for comments; choosing these three shades for Claude's text hierarchy is a local adaptation. They stay distinct, and the background surfaces keep their original colours.
-
-Every RGB accent shimmer adds 20 to each channel, capped at 255. Diff backgrounds blend `nord14` or `nord11` over `nord0`: 20% accent for lines, 10% for dimmed context and 15% for words, rounding each channel to the nearest integer. These blends and accent shimmers are local changes for Claude Code.
-
-## Changes in this fork
-
-* The regular theme is based on `dark-ansi` instead of `dark`. Claude Code colours inline code in replies from the base preset rather than the overrides, so this makes it Nord blue (bright blue in the Nord terminal palette) instead of the dark preset's lavender. Every other token is overridden, so nothing else changes.
-* Prompts sit on `nord2` instead of `nord1` (and `nord3` on hover), so they stand out from Claude's replies.
-* The prompt border is `nord3` grey instead of `nord8` cyan, so the input box reads as a frame rather than an accent.
-* Suggestions, such as the selected `/` command, are `nord8` cyan instead of the greener `nord7`.
+The theme is based on `dark-ansi` instead of `dark`: Claude Code colours inline code in replies from the base preset rather than the overrides, and `dark-ansi` makes it bright blue, `nord9` in the Nord terminal palette below. Every other token is overridden.
 
 ## ANSI terminal palette
 
