@@ -59,11 +59,12 @@ home.file.".claude/themes/nord.json".source = "${
 | Role | Claude `dark` | Nord colour |
 | --- | --- | --- |
 | Main text and inverse text | white, black | `nord6` `#eceff4`, `nord0` `#2e3440` |
-| Prompts | grey | `nord2` `#434c5e`, `nord3` `#4c566a` on hover |
+| Prompts | grey | `nord1` `#3b4252`, `nord2` `#434c5e` on hover |
 | Message action, shell message, sidebar and memory surfaces | dark grey | `nord1` `#3b4252` |
 | Selection and empty rate limit | dark blue, dark grey | `nord3` `#4c566a` |
 | Inactive text and its shimmer | mid grey | `#7b88a1`, `#8f9cb5` (lighter `nord3` shades) |
-| Subtle text, prompt border | dark grey | `nord3` `#4c566a` (border shimmer `#616e88`) |
+| Subtle text | dark grey | `#6d7a96` (a lighter `nord3` shade, readable on the prompt background, where Claude Code pins your prompt while you scroll) |
+| Prompt border | dark grey | `nord3` `#4c566a` (shimmer `#616e88`) |
 | Claude, Clawd, fast mode and assistant label | orange | `nord12` `#d08770` |
 | Permission, spinner, suggestions, memory indicator, rate-limit fill, user label | periwinkle blue | `nord9` `#81a1c1` |
 | IDE, rainbow indigo | medium blue, indigo | `nord10` `#5e81ac` |

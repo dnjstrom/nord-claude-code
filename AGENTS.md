@@ -38,6 +38,9 @@ in `~/dotfiles/configuration.nix`.
   in Claude's `dark` theme. Keep `claude` (orange) and `permission` (blue) in
   different hue families, and keep `subtle`, `inactive` and
   `inactiveShimmer` distinct (three tiers of dim text).
+- `subtle` is also the text of the prompt Claude Code pins to the top while
+  you scroll, drawn on `userMessageBackground`. Keep that pair readable
+  (about 2.3:1 now); `nord3` on `nord2` was invisible.
 - Shimmers add 20 to each RGB channel, capped at 255.
 - Diff tokens must be numbered 256-colour slots (`ansi256(n)`), never RGB:
   with syntax highlighting on (always, with an ANSI base), Claude Code
