@@ -90,7 +90,7 @@ While syntax highlighting is on (always, with this theme's base), Claude Code re
 | 52 | removed lines and their line numbers | `#5f0000` | `#4b3d48` (`nord11` at 20%) |
 | 88 | changed words on removed lines | `#870000` | `#654550` (`nord11` at 38%) |
 
-To get the Nord tints, have the terminal repaint those slots. Comments in added code use the terminal's bright black, which in the Nord palette (`nord3` `#4c566a`) is too dim to read on a tinted line, so raise it too. In Alacritty:
+To get the Nord tints, have the terminal repaint those slots. Comments in added code use the terminal's bright black, which in the Nord palette (`nord3` `#4c566a`) is too dim to read on a tinted line, so raise it too. For Alacritty, [Nord for Alacritty](https://github.com/dnjstrom/nord-alacritty) is the Nord palette with both changes; to add them to another Alacritty config instead:
 
 ```toml
 [colors.bright]
