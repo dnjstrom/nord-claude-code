@@ -2,8 +2,10 @@
 
 This repo is a single Claude Code theme: Nord, mapped onto Claude Code's
 built-in `dark` theme. See the [README](./README.md) for the colour mapping
-and how people install it. It's also Daniel's own theme, pinned by commit
-in `~/dotfiles/configuration.nix`.
+and how people install it. It's also Daniel's own theme: his dotfiles link
+`~/.claude/themes/nord.json` to this checkout's `themes/nord.json`, so an
+edit applies to every new Claude session at once. Iterate on `main` and
+commit and push there; no PRs or dotfiles bumps are needed.
 
 ## Layout
 
