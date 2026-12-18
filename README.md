@@ -133,6 +133,12 @@ uvx check-jsonschema --schemafile schemas/theme.schema.json themes/nord.json
 
 With Nix, `nix develop` (or direnv) provides `check-jsonschema`. CI runs the same check on every pull request.
 
+[`tests/color-cases.toml`](tests/color-cases.toml) collects colour combinations that have been hard to read on real screens, such as the prompt pinned while scrolling, comments on diff lines and fzf's selected row, each with minimum contrasts. Check them, and render them as a sheet to compare before and after a change:
+
+```bash
+python3 scripts/color_cases.py --html sheet.html
+```
+
 ## Credits and licence
 
 Forked from [matcra587/claude-themes](https://github.com/matcra587/claude-themes) by Matt Craven, which ports many palettes to Claude Code; this repository keeps only Nord and remaps it to follow Claude's `dark` theme. The theme JSON schema in [`schemas/`](schemas/theme.schema.json) is Matt Craven's, copied from that repository.
