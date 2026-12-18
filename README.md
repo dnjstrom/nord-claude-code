@@ -5,7 +5,7 @@ The [Nord](https://www.nordtheme.com) palette as a [Claude Code](https://code.cl
 ![Claude Code with the Nord theme](screenshot.png)
 
 > [!NOTE]
-> Code blocks, inline code and diff backgrounds take their colours from your terminal, not from the theme: the theme is based on Claude Code's `dark-ansi` preset, and themes can't override syntax colours. They look like the screenshot in a terminal that uses a [Nord colour scheme](https://www.nordtheme.com/ports), such as [Nord for Alacritty](https://github.com/nordtheme/alacritty/blob/9949642f3903e8fcb62bfc03f09410e3d78440c2/src/nord.yaml).
+> Code blocks, inline code and diff backgrounds take their colours from your terminal, not from the theme: the theme is based on Claude Code's `dark-ansi` preset, and themes can't override syntax colours. They look like the screenshot in a terminal that uses a [Nord colour scheme](https://www.nordtheme.com/ports), such as [Nord for Alacritty](https://github.com/nordtheme/alacritty/blob/9949642f3903e8fcb62bfc03f09410e3d78440c2/src/nord.yaml), with the two tweaks in [Readable diffs](#readable-diffs).
 
 ## Install
 
@@ -73,13 +73,47 @@ home.file.".claude/themes/nord.json".source = "${
 | Shell mode border, pink subagents | pink | `nord15` `#b48ead` (Nord has no pink) |
 | Success, warning (and Chrome yellow) and error | green, amber, red | `nord14` `#a3be8c`, `nord13` `#ebcb8b`, `nord11` `#bf616a` |
 | Blue subagents, professional blue and rainbow blue | blue | `nord9` `#81a1c1` |
-| Diff backgrounds: added lines, removed lines | green, red tints | terminal `black` and `brightBlack`: `nord1` `#3b4252`, `nord3` `#4c566a` |
+| Diff backgrounds: added and removed lines, changed words | green, red tints | 256-colour slots 22, 28, 52 and 88 (see [Readable diffs](#readable-diffs)) |
 
 Every accent shimmer adds 20 to each RGB channel, capped at 255.
 
-Diffs use terminal colour slots instead of RGB values because, while syntax highlighting is on, Claude Code reduces RGB diff backgrounds to the 256-colour palette, which has no Nord blue-greys: Nord-tinted reds and greens come out as neutral grey. Terminal slots pass through unchanged. Added lines sit on `nord1` with changed words on `nord3`; removed lines sit on `nord3` with changed words on `nord1`. The line-number gutter (the "dimmed" tokens) matches its line.
-
 The theme is based on `dark-ansi` rather than `dark` because Claude Code colours inline code in replies from the base preset, not from the overrides; `dark-ansi` makes it bright blue, which is `nord9` in a Nord terminal. Every other token is overridden.
+
+## Readable diffs
+
+While syntax highlighting is on (always, with this theme's base), Claude Code reduces RGB diff backgrounds to the nearest colour in the terminal's 256-colour palette, which has no Nord blue-greys: Nord-tinted reds and greens come out as neutral grey. Numbered 256-colour slots pass through unchanged, so the theme puts diffs on four of them. Out of the box they are dark green and red, which read fine in any terminal:
+
+| Slot | Used for | Default | Nord tint |
+| --- | --- | --- | --- |
+| 22 | added lines and their line numbers | `#005f00` | `#45504f` (`nord14` at 20% over `nord0`) |
+| 28 | changed words on added lines | `#008700` | `#5a685d` (`nord14` at 38%) |
+| 52 | removed lines and their line numbers | `#5f0000` | `#4b3d48` (`nord11` at 20%) |
+| 88 | changed words on removed lines | `#870000` | `#654550` (`nord11` at 38%) |
+
+To get the Nord tints, have the terminal repaint those slots. Comments in added code use the terminal's bright black, which in the Nord palette (`nord3` `#4c566a`) is too dim to read on a tinted line, so raise it too. For Alacritty, [Nord for Alacritty](https://github.com/dnjstrom/nord-alacritty) is the Nord palette with both changes; to add them to another Alacritty config instead:
+
+```toml
+[colors.bright]
+black = "#7b88a1"
+
+[[colors.indexed_colors]]
+index = 22
+color = "#45504f"
+
+[[colors.indexed_colors]]
+index = 28
+color = "#5a685d"
+
+[[colors.indexed_colors]]
+index = 52
+color = "#4b3d48"
+
+[[colors.indexed_colors]]
+index = 88
+color = "#654550"
+```
+
+Raising bright black also lightens everything else your terminal draws in it, such as shell autosuggestions and tmux borders.
 
 ## Changing the theme
 

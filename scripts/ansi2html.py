@@ -7,15 +7,22 @@ import html
 import re
 import sys
 
-# Nord Alacritty palette (nordtheme/alacritty@9949642, src/nord.yaml).
+# Nord Alacritty palette (nordtheme/alacritty@9949642, src/nord.yaml), with
+# the README's "Readable diffs" tweaks: brighter bright black, and the diff
+# slots repainted with Nord tints.
 ANSI = [
     "#3b4252", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#88c0d0", "#e5e9f0",
-    "#4c566a", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#8fbcbb", "#eceff4",
+    "#7b88a1", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#8fbcbb", "#eceff4",
 ]
 FG, BG = "#d8dee9", "#2e3440"
 
 
+INDEXED = {22: "#45504f", 28: "#5a685d", 52: "#4b3d48", 88: "#654550"}
+
+
 def xterm256(n):
+    if n in INDEXED:
+        return INDEXED[n]
     if n < 16:
         return ANSI[n]
     if n < 232:
