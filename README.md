@@ -64,7 +64,7 @@ home.file.".claude/themes/nord.json".source = "${
 | Selection and empty rate limit | dark blue, dark grey | `nord3` `#4c566a` |
 | Inactive text and its shimmer | mid grey | `#7b88a1`, `#8f9cb5` (lighter `nord3` shades) |
 | Subtle text | dark grey | `#6d7a96` (a lighter `nord3` shade, readable on the prompt background, where Claude Code pins your prompt while you scroll) |
-| Prompt border | dark grey | `nord3` `#4c566a` (shimmer `#616e88`) |
+| Prompt border | dark grey | `#6d7a96`, like subtle text (shimmer `#818eaa`); `nord3` was too faint to see |
 | Claude, Clawd, fast mode and assistant label | orange | `nord12` `#d08770` |
 | Permission, spinner, suggestions, memory indicator, rate-limit fill, user label | periwinkle blue | `nord9` `#81a1c1` |
 | IDE, rainbow indigo | medium blue, indigo | `nord10` `#5e81ac` |

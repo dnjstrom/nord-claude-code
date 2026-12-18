@@ -38,7 +38,7 @@ lines = [
 check = [
   { a = "theme:text", b = "theme:userMessageBackground", min = 8.7, what = "prompt text on the prompt background" },
   { a = "theme:userMessageBackground", b = "terminal:background", min = 1.1, what = "prompt block against the page (subtle by design)" },
-  { a = "theme:promptBorder", b = "terminal:background", min = 1.6, what = "input box border lines (weak: hard to see)" },
+  { a = "theme:promptBorder", b = "terminal:background", min = 2.8, what = "input box border lines (were too faint at 1.7 as nord3)" },
 ]
 
 [[case]]
