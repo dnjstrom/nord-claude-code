@@ -14,6 +14,11 @@ in `~/dotfiles/configuration.nix`.
 - `schemas/theme.schema.json`: token names and colour formats, copied from
   matcra587/claude-themes.
 - `screenshot.png`: shown in the README. `scripts/ansi2html.py` renders it.
+- `tests/color-cases.toml`: colour combinations from real screens (pinned
+  prompt, diff lines, fzf rows…), each with contrast checks and minimums.
+  `scripts/color_cases.py` checks and renders them; `scripts/nord_terminal.py`
+  is the terminal palette both scripts use (keep it in step with
+  nord-alacritty).
 - `flake.nix`: devShell with `check-jsonschema`, `jq` and `python3`.
 
 ## Commands
@@ -25,6 +30,11 @@ in `~/dotfiles/configuration.nix`.
   they parse with `jq`). The `ICON_MISSING` warning and the one about the plugin name reading as Anthropic's (it contains "claude") are expected.
 - Try the plugin without installing it: `claude --plugin-dir .`, then
   `/theme` lists "Nord — from nord-claude-code".
+- Check colour cases: `python3 scripts/color_cases.py` (CI runs it).
+  `--html sheet.html` renders every case in its real colours; screenshot it
+  before and after a change and compare. `--theme <file>` checks a candidate
+  copy of the theme without editing it; `--suggest-min` prints each check's
+  current ratio, rounded down, as a candidate minimum.
 - Format the flake: `nix fmt -- flake.nix`.
 
 ## Rules for theme changes
@@ -51,6 +61,10 @@ in `~/dotfiles/configuration.nix`.
   colour the line-number gutter, so keep each equal to its line's token.
   Check a diff change in the `/theme` preview, which shows one.
 - Keep the README's colour-mapping table in step with the JSON.
+- Before changing colours, render `tests/color-cases.toml` with `--html` and
+  screenshot it, then again after. When a real screen shows a new hard
+  combination, add it as a case (with where it shows up). Raise a `min` when
+  a check improves; lower one only on purpose, saying why in its `what`.
 - When Claude Code adds tokens, update `schemas/theme.schema.json` (from
   upstream's newer copy, or by adding the token), then map the new token.
 

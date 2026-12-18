@@ -21,3 +21,8 @@ jobs:
 
       - name: Check manifests are valid JSON
         run: jq empty .claude-plugin/*.json
+
+      # Contrast of the colour combinations in tests/color-cases.toml; fails
+      # when a change makes one worse than its recorded minimum.
+      - name: Check colour cases
+        run: python3 scripts/color_cases.py

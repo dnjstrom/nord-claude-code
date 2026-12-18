@@ -1,0 +1,142 @@
+# Colour combinations that matter in practice, taken from real screens. Each
+# case renders `lines` (spans of [text, fg, bg]) and checks the contrast of
+# colour pairs within it: text against its background, and backgrounds against
+# each other where both must be told apart (a changed word on its line, a
+# prompt block on the page). `scripts/color_cases.py` checks every `min` (CI
+# runs it) and renders a sheet with `--html`, to compare before and after a
+# colour change.
+#
+# Colours are "theme:<token>" (themes/nord.json), "terminal:<name>" (an ANSI
+# name such as blackBright or whiteDim, foreground, background, or a
+# 256-colour slot number) or "#rrggbb". Terminal colours are Nord for
+# Alacritty (scripts/nord_terminal.py).
+#
+# A `min` sits just under today's ratio where today was judged readable, so a
+# change that makes a check worse fails (`--suggest-min` prints candidates).
+# Raise it when a check improves; note known-weak checks in `what`.
+
+[[case]]
+name = "Pinned prompt while scrolling"
+where = "Claude Code pins your prompt to the top of the screen while you scroll up."
+lines = [
+  [["❯ merge the readable-diffs pr                    ", "theme:subtle", "theme:userMessageBackground"]],
+]
+check = [
+  { a = "theme:subtle", b = "theme:userMessageBackground", min = 2.3, what = "pinned prompt text on the prompt background (was 1.2 as nord3 on nord2)" },
+]
+
+[[case]]
+name = "Prompt in the transcript, and the input box"
+where = "A sent prompt, then the input box between its two border lines."
+lines = [
+  [["❯ Read config.py, then make one Edit             ", "theme:text", "theme:userMessageBackground"]],
+  [["", "theme:text", "terminal:background"]],
+  [["──────────────────────────────────────────────────", "theme:promptBorder", "terminal:background"]],
+  [["❯ ", "theme:text", "terminal:background"]],
+  [["──────────────────────────────────────────────────", "theme:promptBorder", "terminal:background"]],
+]
+check = [
+  { a = "theme:text", b = "theme:userMessageBackground", min = 8.7, what = "prompt text on the prompt background" },
+  { a = "theme:userMessageBackground", b = "terminal:background", min = 1.1, what = "prompt block against the page (subtle by design)" },
+  { a = "theme:promptBorder", b = "terminal:background", min = 2.8, what = "input box border lines (were too faint at 1.7 as nord3)" },
+]
+
+[[case]]
+name = "Reply with inline code"
+where = "Claude's reply text; inline code comes from the dark-ansi base as bright blue."
+lines = [
+  [["● ", "theme:text", "terminal:background"], ["I updated ", "theme:text", "terminal:background"], ["config.py", "terminal:blueBright", "terminal:background"], [" and set ", "theme:text", "terminal:background"], ["THEME_PATH", "terminal:blueBright", "terminal:background"], [".", "theme:text", "terminal:background"]],
+]
+check = [
+  { a = "theme:text", b = "terminal:background", min = 10.8, what = "reply text" },
+  { a = "terminal:blueBright", b = "terminal:background", min = 4.6, what = "inline code" },
+]
+
+[[case]]
+name = "Status, hints and tool summaries"
+where = "The dim and accent text around a turn."
+lines = [
+  [["  Ran 4 shell commands · Read 1 file", "theme:inactive", "terminal:background"]],
+  [["✻ Cooked for 6s", "theme:claude", "terminal:background"], [" · ", "theme:subtle", "terminal:background"], ["esc to interrupt", "theme:subtle", "terminal:background"]],
+  [["  ⏵⏵ auto mode on", "theme:warning", "terminal:background"], [" (shift+tab to cycle)", "theme:subtle", "terminal:background"]],
+  [["  Error: command failed", "theme:error", "terminal:background"]],
+]
+check = [
+  { a = "theme:inactive", b = "terminal:background", min = 3.4, what = "tool summaries (inactive)" },
+  { a = "theme:subtle", b = "terminal:background", min = 2.8, what = "hints (subtle, the dimmest tier)" },
+  { a = "theme:inactive", b = "theme:subtle", min = 1.1, what = "inactive and subtle still told apart" },
+  { a = "theme:claude", b = "terminal:background", min = 4.3, what = "spinner and Claude orange" },
+  { a = "theme:warning", b = "terminal:background", min = 7.9, what = "warnings, auto mode" },
+  { a = "theme:error", b = "terminal:background", min = 3.0, what = "errors" },
+]
+
+[[case]]
+name = "Selection and shell messages"
+where = "Mouse selection, and a ! command with its output."
+lines = [
+  [["  some ", "theme:text", "terminal:background"], ["selected text", "theme:text", "theme:selectionBg"], [" here", "theme:text", "terminal:background"]],
+  [["! git status --short                              ", "theme:text", "theme:bashMessageBackgroundColor"]],
+]
+check = [
+  { a = "theme:text", b = "theme:selectionBg", min = 6.4, what = "selected text" },
+  { a = "theme:text", b = "theme:bashMessageBackgroundColor", min = 8.7, what = "shell message text" },
+]
+
+[[case]]
+name = "Diff: added lines"
+where = "An Edit's added lines: code, a string and a comment, each with a changed word."
+lines = [
+  [[" 3 +", "terminal:greenBright", "terminal:22"], ["# ", "terminal:blackBright", "terminal:22"], ["Nord", "terminal:blackBright", "terminal:28"], [" theme for Claude Code; its            ", "terminal:blackBright", "terminal:22"]],
+  [[" 5 +", "terminal:greenBright", "terminal:22"], ["THEME_REPO = ", "terminal:white", "terminal:22"], ["\"", "terminal:greenBright", "terminal:22"], ["nord-", "terminal:greenBright", "terminal:28"], ["claude-", "terminal:greenBright", "terminal:22"], ["code", "terminal:greenBright", "terminal:28"], ["\"                ", "terminal:greenBright", "terminal:22"]],
+  [[" 6 +", "terminal:greenBright", "terminal:22"], ["THEME_PATH = ", "terminal:white", "terminal:22"], ["\"themes/nord.json\"                ", "terminal:greenBright", "terminal:22"]],
+]
+check = [
+  { a = "terminal:white", b = "terminal:22", min = 6.8, what = "code on an added line" },
+  { a = "terminal:greenBright", b = "terminal:22", min = 4.0, what = "strings and the line number" },
+  { a = "terminal:greenBright", b = "terminal:28", min = 2.8, what = "a changed word in a string" },
+  { a = "terminal:blackBright", b = "terminal:22", min = 2.3, what = "a comment on an added line (was unreadable in nord3)" },
+  { a = "terminal:blackBright", b = "terminal:28", min = 1.6, what = "a changed word in a comment (weak)" },
+  { a = "terminal:28", b = "terminal:22", min = 1.2, what = "changed-word tint against the line tint" },
+  { a = "terminal:22", b = "terminal:background", min = 1.2, what = "added line against the page" },
+]
+
+[[case]]
+name = "Diff: removed lines"
+where = "An Edit's removed lines, drawn dim and without syntax colours."
+lines = [
+  [[" 5 -", "terminal:redBright", "terminal:52"], ["THEME_REPO = \"claude-", "terminal:whiteDim", "terminal:52"], ["themes", "terminal:whiteDim", "terminal:88"], ["\"                          ", "terminal:whiteDim", "terminal:52"]],
+  [[" 6 -", "terminal:redBright", "terminal:52"], ["THEME_PATH = \"plugins/nord/themes/nord.json\"      ", "terminal:whiteDim", "terminal:52"]],
+]
+check = [
+  { a = "terminal:whiteDim", b = "terminal:52", min = 4.8, what = "removed code" },
+  { a = "terminal:whiteDim", b = "terminal:88", min = 3.8, what = "a changed word in removed code" },
+  { a = "terminal:redBright", b = "terminal:52", min = 2.4, what = "line number and marker" },
+  { a = "terminal:88", b = "terminal:52", min = 1.2, what = "changed-word tint against the line tint" },
+  { a = "terminal:52", b = "terminal:background", min = 1.1, what = "removed line against the page" },
+]
+
+[[case]]
+name = "fzf history search"
+where = "Ctrl+R in zsh: the selected row (dotfiles: bg+ black, fg+ bright-white, pointer red) and other rows."
+lines = [
+  [["  ssh -t daniel@homelab ", "terminal:foreground", "terminal:background"], ["sud", "terminal:green", "terminal:background"], ["o poweroff", "terminal:foreground", "terminal:background"]],
+  [["▌ ", "terminal:red", "terminal:black"], ["sud", "terminal:green", "terminal:black"], ["o dd if=nixos.iso of=/dev/rdisk5 bs=4m", "terminal:whiteBright", "terminal:black"]],
+  [["  5/7 ", "terminal:yellow", "terminal:background"]],
+]
+check = [
+  { a = "terminal:whiteBright", b = "terminal:black", min = 8.7, what = "selected row text" },
+  { a = "terminal:green", b = "terminal:black", min = 4.9, what = "match on the selected row" },
+  { a = "terminal:green", b = "terminal:background", min = 6.0, what = "match on other rows" },
+  { a = "terminal:red", b = "terminal:black", min = 2.4, what = "pointer" },
+  { a = "terminal:black", b = "terminal:background", min = 1.1, what = "selected row against the page" },
+]
+
+[[case]]
+name = "Bright black on the page"
+where = "zsh autosuggestions, tmux borders and idle window labels, comments in code blocks."
+lines = [
+  [["❯ git st", "terminal:foreground", "terminal:background"], ["atus --short", "terminal:blackBright", "terminal:background"]],
+]
+check = [
+  { a = "terminal:blackBright", b = "terminal:background", min = 3.4, what = "bright black text" },
+]
